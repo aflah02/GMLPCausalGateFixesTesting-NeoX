@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-9.1.1, pluggy-1.6.0 -- /NS/venvs/work/afkhan/gpt_neox_test/bin/python
+metadata: {'Python': '3.11.13', 'Platform': 'Linux-6.18.60.1.amd64-smp-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.6.0'}, 'Plugins': {'cov': '7.1.0', 'forked': '1.7.5', 'metadata': '3.1.1', 'xdist': '3.8.0', 'html': '4.1.1'}}
+rootdir: /NS/llm-pretraining/work/afkhan/GPT-NeoX-Dev/TorchRun_Support/gpt-neox
+configfile: tests/pytest.ini
+plugins: cov-7.1.0, forked-1.7.5, metadata-3.1.1, xdist-3.8.0, html-4.1.1
+collecting ... collected 5 items
+
+logs/fix_gmlp_gate_seq_len_testing/test_gradients.py::test_gate_gradients[1-4] PASSED [ 20%]
+logs/fix_gmlp_gate_seq_len_testing/test_gradients.py::test_gate_gradients[7-2] PASSED [ 40%]
+logs/fix_gmlp_gate_seq_len_testing/test_gradients.py::test_gate_gradients[4-9] PASSED [ 60%]
+logs/fix_gmlp_gate_seq_len_testing/test_gradients.py::test_gate_gradients[12-1] PASSED [ 80%]
+logs/fix_gmlp_gate_seq_len_testing/test_gradients.py::test_gate_gradients[12-15] PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+  /tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    fields = self.model_fields
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 4 warnings in 33.62s ========================

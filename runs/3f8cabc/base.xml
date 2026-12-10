@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="11" time="20.749" timestamp="2026-12-10T16:11:18.190979+01:00" hostname="sws-2h100-03"><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-gmlp]" time="0.855"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x16 and 1x1)">tests/unit/test_gmlp.py:80: in test_gmlp_block_forward_when_microbatch_differs_from_seq_length
+    out, _ = block((x, _causal_mask(SEQ_LENGTH)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:142: in forward
+    x = self.sgu(x, attention_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x16 and 1x1)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-amlp]" time="0.009"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x16 and 1x1)">tests/unit/test_gmlp.py:80: in test_gmlp_block_forward_when_microbatch_differs_from_seq_length
+    out, _ = block((x, _causal_mask(SEQ_LENGTH)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:142: in forward
+    x = self.sgu(x, attention_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (256x16 and 1x1)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[2-gmlp]" time="0.008"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (512x16 and 2x2)">tests/unit/test_gmlp.py:80: in test_gmlp_block_forward_when_microbatch_differs_from_seq_length
+    out, _ = block((x, _causal_mask(SEQ_LENGTH)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:142: in forward
+    x = self.sgu(x, attention_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (512x16 and 2x2)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[2-amlp]" time="0.008"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (512x16 and 2x2)">tests/unit/test_gmlp.py:80: in test_gmlp_block_forward_when_microbatch_differs_from_seq_length
+    out, _ = block((x, _causal_mask(SEQ_LENGTH)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:142: in forward
+    x = self.sgu(x, attention_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (512x16 and 2x2)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[16-gmlp]" time="0.009" /><testcase classname="tests.unit.test_gmlp" name="test_gmlp_block_forward_when_microbatch_differs_from_seq_length[16-amlp]" time="0.009" /><testcase classname="tests.unit.test_gmlp" name="test_spatial_gating_unit_matches_causal_reference[16-2]" time="0.006"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (16x16 and 2x2)">tests/unit/test_gmlp.py:101: in test_spatial_gating_unit_matches_causal_reference
+    out = sgu(x, attention_mask=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (16x16 and 2x2)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_spatial_gating_unit_matches_causal_reference[16-1]" time="0.006"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (8x16 and 1x1)">tests/unit/test_gmlp.py:101: in test_spatial_gating_unit_matches_causal_reference
+    out = sgu(x, attention_mask=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (8x16 and 1x1)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_spatial_gating_unit_matches_causal_reference[5-3]" time="0.007"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (24x5 and 3x3)">tests/unit/test_gmlp.py:101: in test_spatial_gating_unit_matches_causal_reference
+    out = sgu(x, attention_mask=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (24x5 and 3x3)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_spatial_gating_unit_matches_causal_reference[4-8]" time="0.007"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (64x4 and 8x8)">tests/unit/test_gmlp.py:101: in test_spatial_gating_unit_matches_causal_reference
+    out = sgu(x, attention_mask=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (64x4 and 8x8)</failure></testcase><testcase classname="tests.unit.test_gmlp" name="test_spatial_gating_unit_does_not_see_future_tokens" time="0.007"><failure message="RuntimeError: mat1 and mat2 shapes cannot be multiplied (16x16 and 2x2)">tests/unit/test_gmlp.py:121: in test_spatial_gating_unit_does_not_see_future_tokens
+    out = sgu(x, attention_mask=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1778: in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/NS/venvs/work/afkhan/gpt_neox_test/lib/python3.11/site-packages/torch/nn/modules/module.py:1789: in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+megatron/model/gmlp.py:86: in forward
+    gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: mat1 and mat2 shapes cannot be multiplied (16x16 and 2x2)</failure></testcase></testsuite></testsuites>

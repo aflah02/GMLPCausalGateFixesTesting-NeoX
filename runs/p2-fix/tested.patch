@@ -1,0 +1,77 @@
+diff --git a/configs/neox_arguments.md b/configs/neox_arguments.md
+index 503b96e..3abee32 100644
+--- a/configs/neox_arguments.md
++++ b/configs/neox_arguments.md
+@@ -1186,7 +1186,7 @@ Text Generation arguments
+ 
+     Default = False
+ 
+-    During generation recompute all attention instead of using previously computed keys/values.
++    Recompute the full context at each generation step. Models containing gMLP or aMLP layers always use this mode.
+ 
+ - **eval_results_prefix**: str
+ 
+diff --git a/megatron/neox_arguments/neox_args.py b/megatron/neox_arguments/neox_args.py
+index be383c9..3f2ff9e 100644
+--- a/megatron/neox_arguments/neox_args.py
++++ b/megatron/neox_arguments/neox_args.py
+@@ -1715,7 +1715,7 @@ class NeoXArgsTextgen(NeoXArgsTemplate):
+ 
+     recompute: bool = False
+     """
+-    During generation recompute all attention instead of using previously computed keys/values.
++    Recompute the full context at each generation step. Models containing gMLP or aMLP layers always use this mode.
+     """
+ 
+     eval_results_prefix: str = ""
+diff --git a/megatron/text_generation_utils.py b/megatron/text_generation_utils.py
+index 29175f1..093e56a 100644
+--- a/megatron/text_generation_utils.py
++++ b/megatron/text_generation_utils.py
+@@ -241,6 +241,11 @@ def stream_tokens(
+     """
+     model.eval()
+ 
++    if "gmlp" in neox_args.attention_config or "amlp" in neox_args.attention_config:
++        # Spatial gates need the earlier token activations on every decode step.
++        recompute = True
++        model.module.inference_mode(use_cache=False)
++
+     if neox_args.is_pipe_parallel:
+         # Every stage needs the prompts, and only global rank 0 has them.
+         request = [context_tokens, stop_tokens]
+diff --git a/tests/unit/test_text_generation_utils.py b/tests/unit/test_text_generation_utils.py
+index 4be19ed..0c35f70 100644
+--- a/tests/unit/test_text_generation_utils.py
++++ b/tests/unit/test_text_generation_utils.py
+@@ -35,6 +35,7 @@ def args(monkeypatch):
+     monkeypatch.setattr(torch.distributed, "broadcast", lambda *args, **kwargs: None)
+     return SimpleNamespace(
+         tokenizer=SimpleNamespace(eod=0),
++        attention_config=["global"],
+         seq_length=16,
+         padded_vocab_size=2,
+         eod_mask_loss=False,
+@@ -70,6 +71,22 @@ def test_return_logits_starts_at_first_decode_step(args, prompt, recompute):
+     torch.testing.assert_close(logits, logits.new_tensor(expected))
+ 
+ 
++@pytest.mark.parametrize("gate", ["gmlp", "amlp"])
++def test_generation_with_a_spatial_gate_keeps_the_prefix(args, gate):
++    args.attention_config = ["global", gate]
++
++    def prefix_logits(inputs):
++        sums = inputs[0].float().cumsum(dim=1)
++        return torch.stack((sums, sums + 1), dim=-1)
++
++    model = Mock(device=torch.device("cpu"), module=Mock(side_effect=prefix_logits))
++    *_, last = generation.stream_tokens(args, model, [[1, 1]], maximum_tokens=3)
++
++    expected = torch.tensor([[2.0, 3.0], [3.0, 4.0], [4.0, 5.0]])
++    torch.testing.assert_close(last[3], expected)
++    model.module.inference_mode.assert_called_once_with(use_cache=False)
++
++
+ class TokenSum(torch.nn.Module):
+     """A stateful layer with deterministic logits that reveal any leaked or lost prefix."""
+ 

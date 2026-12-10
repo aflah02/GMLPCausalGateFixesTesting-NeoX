@@ -1,0 +1,6 @@
+[2026-12-10 16:15:57,905] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-10 16:15:57,974] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+[2026-12-10 16:15:58,092] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-10 16:15:58,094] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+3.11.13 (main, Aug 18 2025, 19:19:13) [Clang 20.1.4 ] /NS/venvs/work/afkhan/gpt_neox_test/bin/python
+torch 2.13.0+cpu deepspeed 0.16.5+0c91f204 transformers 4.51.3 pytest 9.1.1

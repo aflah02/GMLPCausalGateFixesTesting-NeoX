@@ -1,0 +1,84 @@
+{
+  "gmlp": {
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        1.1920928955078125e-07,
+        0.0014284951612353325
+      ],
+      "cached_tokens": [
+        253,
+        9
+      ],
+      "recomputed_tokens": [
+        253,
+        9
+      ],
+      "logits_match": false
+    },
+    "prompt_4": {
+      "prefill_error": "Expected size for first two dimensions of batch2 tensor to be: [1, 4] but got: [1, 1].",
+      "projection": "gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)",
+      "recomputed_tokens": [
+        135,
+        233
+      ]
+    }
+  },
+  "amlp": {
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        1.1920928955078125e-07,
+        0.005044631659984589
+      ],
+      "cached_tokens": [
+        66,
+        198
+      ],
+      "recomputed_tokens": [
+        66,
+        198
+      ],
+      "logits_match": false
+    },
+    "prompt_4": {
+      "prefill_error": "Expected size for first two dimensions of batch2 tensor to be: [1, 4] but got: [1, 1].",
+      "projection": "gate = F.linear(gate.transpose(2, 1), weight, bias).transpose(2, 1)",
+      "recomputed_tokens": [
+        135,
+        233
+      ]
+    }
+  },
+  "global": {
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        1.1920928955078125e-07,
+        8.940696716308594e-08
+      ],
+      "cached_tokens": [
+        66,
+        198
+      ],
+      "recomputed_tokens": [
+        66,
+        198
+      ],
+      "logits_match": true
+    },
+    "prompt_4": {
+      "max_abs_logit_difference": [
+        1.1920928955078125e-07,
+        2.384185791015625e-07
+      ],
+      "cached_tokens": [
+        135,
+        233
+      ],
+      "recomputed_tokens": [
+        135,
+        233
+      ],
+      "logits_match": true
+    }
+  }
+}

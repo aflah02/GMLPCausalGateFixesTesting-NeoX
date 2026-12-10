@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-9.1.1, pluggy-1.6.0 -- /NS/venvs/work/afkhan/gpt_neox_test/bin/python
+metadata: {'Python': '3.11.13', 'Platform': 'Linux-6.18.60.1.amd64-smp-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.1.1', 'pluggy': '1.6.0'}, 'Plugins': {'cov': '7.1.0', 'forked': '1.7.5', 'metadata': '3.1.1', 'xdist': '3.8.0', 'html': '4.1.1'}}
+rootdir: /NS/llm-pretraining/work/afkhan/GPT-NeoX-Dev/TorchRun_Support/gpt-neox
+configfile: tests/pytest.ini
+plugins: cov-7.1.0, forked-1.7.5, metadata-3.1.1, xdist-3.8.0, html-4.1.1
+collecting ... collected 11 items
+
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-gmlp] PASSED [  9%]
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-amlp] PASSED [ 18%]
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[2-gmlp] PASSED [ 27%]
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[2-amlp] PASSED [ 36%]
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[16-gmlp] PASSED [ 45%]
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[16-amlp] PASSED [ 54%]
+tests/unit/test_gmlp.py::test_spatial_gating_unit_matches_causal_reference[16-2] PASSED [ 63%]
+tests/unit/test_gmlp.py::test_spatial_gating_unit_matches_causal_reference[16-1] PASSED [ 72%]
+tests/unit/test_gmlp.py::test_spatial_gating_unit_matches_causal_reference[5-3] PASSED [ 81%]
+tests/unit/test_gmlp.py::test_spatial_gating_unit_matches_causal_reference[4-8] PASSED [ 90%]
+tests/unit/test_gmlp.py::test_spatial_gating_unit_does_not_see_future_tokens PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+../../../../../../../tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100
+  /tmp/DeeperSpeed-0c91f20406b27e5eb3e3eada16ea25f30149c7ff/deepspeed/runtime/config_utils.py:100: PydanticDeprecatedSince211: Accessing the 'model_fields' attribute on the instance is deprecated. Instead, you should access this attribute from the model class. Deprecated in Pydantic V2.11 to be removed in V3.0.
+    fields = self.model_fields
+
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-gmlp]
+  /NS/llm-pretraining/work/afkhan/GPT-NeoX-Dev/TorchRun_Support/gpt-neox/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+tests/unit/test_gmlp.py::test_gmlp_block_forward_when_microbatch_differs_from_seq_length[1-gmlp]
+  /NS/llm-pretraining/work/afkhan/GPT-NeoX-Dev/TorchRun_Support/gpt-neox/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /NS/llm-pretraining/work/afkhan/GPT-NeoX-Dev/TorchRun_Support/gpt-neox/logs/fix_gmlp_gate_seq_len_testing/runs/3f8cabc/cpu.xml -
+======================= 11 passed, 6 warnings in 28.87s ========================

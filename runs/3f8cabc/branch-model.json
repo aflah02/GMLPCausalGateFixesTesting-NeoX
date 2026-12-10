@@ -1,0 +1,130 @@
+{
+  "gmlp": {
+    "losses": [
+      6.279345512390137,
+      5.581040859222412,
+      5.2509613037109375
+    ],
+    "max_off_diagonal_gate_update": 0.006006185431033373,
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        1.1920928955078125e-07,
+        0.0014285063371062279
+      ],
+      "cached_tokens": [
+        253,
+        9
+      ],
+      "recomputed_tokens": [
+        253,
+        9
+      ],
+      "logits_match": false
+    },
+    "prompt_4": {
+      "max_abs_logit_difference": [
+        0.0,
+        0.0025232434272766113
+      ],
+      "cached_tokens": [
+        135,
+        233
+      ],
+      "recomputed_tokens": [
+        135,
+        233
+      ],
+      "logits_match": false
+    },
+    "greedy_sweep": {
+      "prompts": 512,
+      "different_second_token": 0,
+      "first_example": null
+    }
+  },
+  "amlp": {
+    "losses": [
+      6.299278259277344,
+      5.596010684967041,
+      5.257154941558838
+    ],
+    "max_off_diagonal_gate_update": 0.00600242568179965,
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        1.7881393432617188e-07,
+        0.00504467636346817
+      ],
+      "cached_tokens": [
+        66,
+        198
+      ],
+      "recomputed_tokens": [
+        66,
+        198
+      ],
+      "logits_match": false
+    },
+    "prompt_4": {
+      "max_abs_logit_difference": [
+        0.0,
+        0.004645779728889465
+      ],
+      "cached_tokens": [
+        135,
+        233
+      ],
+      "recomputed_tokens": [
+        135,
+        233
+      ],
+      "logits_match": false
+    },
+    "greedy_sweep": {
+      "prompts": 512,
+      "different_second_token": 0,
+      "first_example": null
+    }
+  },
+  "global": {
+    "losses": [
+      6.215480804443359,
+      5.663509368896484,
+      5.340414047241211
+    ],
+    "prompt_1": {
+      "max_abs_logit_difference": [
+        8.940696716308594e-08,
+        8.940696716308594e-08
+      ],
+      "cached_tokens": [
+        66,
+        198
+      ],
+      "recomputed_tokens": [
+        66,
+        198
+      ],
+      "logits_match": true
+    },
+    "prompt_4": {
+      "max_abs_logit_difference": [
+        0.0,
+        1.1920928955078125e-07
+      ],
+      "cached_tokens": [
+        135,
+        233
+      ],
+      "recomputed_tokens": [
+        135,
+        233
+      ],
+      "logits_match": true
+    },
+    "greedy_sweep": {
+      "prompts": 512,
+      "different_second_token": 0,
+      "first_example": null
+    }
+  }
+}
